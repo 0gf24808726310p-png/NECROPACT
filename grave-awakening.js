@@ -3,8 +3,8 @@
   'use strict';
   const runs = new WeakMap();
   const assets = Object.freeze({
-    graveyard:'./assets/graveyard.webp', headstone:'./assets/headstone.webp',
-    skeleton:'./assets/skeleton.webp', dust:'./assets/dust.webp', debris:'./assets/debris.webp'
+    graveyard:'./ga-graveyard.webp', headstone:'./ga-headstone.webp',
+    skeleton:'./ga-skeleton.webp', dust:'./ga-dust.webp', debris:'./ga-debris.webp'
   });
   const timing = Object.freeze({shake:620, rise:1440, label:2070, done:3000});
 
