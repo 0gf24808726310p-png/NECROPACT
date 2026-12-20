@@ -27,6 +27,16 @@
   else if(to==='arena'){n('np-arena-home').focus({preventScroll:true});}
   window.scrollTo(0,0);
  }
+ let opening=false;
+ window.npNewBattle=async function(){
+  if(opening)return; opening=true;
+  const fx=window.NecroGraveAwakening, side=fx.drawFirstSide();
+  const overlay=n('grave-overlay'); closePanel(false); cpuEpoch++; cpuBusy=false; clearAttackVector(); cpuHide();
+  overlay.hidden=false;
+  try { await fx.play(n('grave-stage'),{leftName:state.name,rightName:'CPU',firstSide:side}); } catch(e){console.warn(e);}
+  finally {overlay.hidden=true;}
+  try {screen('arena');start(side==='left'?'P':'E');played=true;} finally {opening=false;}
+ };
  function options(id, target){
   const e=n(id);if(!target)return;
   for(const o of e.options)target.append(new Option(o.text,o.value,false,o.value===e.value));
@@ -50,7 +60,7 @@
    if(played)n('np-resume').onclick=()=>screen('arena');
    n('np-play').onclick=()=>{
     if(played&&!over&&!window.confirm('現在の対戦を終了して、新規対戦を始めますか？'))return;
-    start();played=true;screen('arena');
+    window.npNewBattle();
    };
   }else if(key==='decks'||key==='cards'){
    put(key==='decks'?'デッキ編成':'カード一覧',

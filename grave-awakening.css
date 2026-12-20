@@ -1,0 +1,97 @@
+/* NECROPACT; class namespaces allow the animation to be used in another screen. */
+[hidden].np-grave-stage,.np-grave-stage [hidden]{display:none!important}
+.np-grave-stage{
+  --moon:#d5cce9;--gold:#f6d99f;--pale:#ebe5f0;
+  position:relative;isolation:isolate;overflow:hidden;aspect-ratio:16/9;container-type:inline-size;
+  background:radial-gradient(ellipse at 50% 19%,#40304c,#191422 55%,#110e16);
+  border:1px solid #5c4d67;border-radius:.55rem;
+  box-sizing:border-box;color:var(--pale);
+}
+.np-grave-stage *{box-sizing:border-box}
+.np-grave-bg,.np-grave-shade{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.np-grave-bg{object-fit:cover}
+.np-grave-shade{background:linear-gradient(180deg,#110e1aa6 0%,transparent 24%,transparent 70%,#0a080bb0 100%);border:3px double #c8bdd530}
+.np-grave-caption{
+  position:absolute;margin:0;top:5%;left:50%;transform:translateX(-50%);
+  color:#f1e8f7;white-space:nowrap;font:700 clamp(.68rem,2vw,1.02rem)/1.2 system-ui,sans-serif;
+  letter-spacing:.25em;text-shadow:0 2px 7px #07040c,0 0 8px #08070b;
+}
+.np-grave-side{width:31%;height:100%;position:absolute;top:0}
+.np-grave-left{left:10.5%}.np-grave-right{right:10.5%}
+.np-grave-stone{width:100%;height:48%;position:absolute;bottom:16%;left:0;transform-origin:50% 90%;z-index:2}
+.np-grave-stone-art{
+  display:block;width:100%;height:100%;object-fit:contain;object-position:bottom center;
+  filter:drop-shadow(0 .32rem .27rem #0b0712a0);pointer-events:none;
+}
+.np-grave-name{
+  position:absolute;top:61%;left:50%;transform:translate(-50%,-50%);
+  width:65%;display:-webkit-box;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere;
+  text-align:center;font:700 clamp(.62rem,2.05vw,1.25rem)/1.3 system-ui,sans-serif;font-size:clamp(.57rem,2.35cqw,1.25rem);
+  color:#eee7f4;text-shadow:0 1px 2px #09050e,0 0 4px #000,0 0 8px #000;
+}
+.np-grave-role{
+  z-index:4;position:absolute;left:50%;top:84%;min-width:58%;
+  transform:translateX(-50%);text-align:center;padding:.18em .7em .24em;
+  border:1px solid #a79ab1;background:#191324eb;color:#eee9f7;
+  font:800 clamp(.8rem,2.8vw,1.58rem)/1.3 system-ui,sans-serif;
+  letter-spacing:.17em;box-shadow:0 .2em .6em #0c0817aa;
+}
+.np-grave-stage[data-grave-winner=left] .np-grave-left .np-grave-role,
+.np-grave-stage[data-grave-winner=right] .np-grave-right .np-grave-role{
+  background:#35201ced;color:var(--gold);border-color:#c5a16e;box-shadow:0 0 .8em #e2ac6759
+}
+.np-grave-burst{position:absolute;inset:0;pointer-events:none;visibility:hidden}
+.np-grave-stage:is([data-grave-phase=rise],[data-grave-phase=label],[data-grave-phase=done]) .np-grave-burst{visibility:visible}
+.np-grave-skeleton{
+  position:absolute;object-fit:contain;object-position:center bottom;
+  z-index:3;width:89%;height:55%;left:5.5%;bottom:36%;opacity:0;
+  filter:drop-shadow(0 3px 6px #1b071c90);transform-origin:50% 77%
+}
+.np-grave-dust,.np-grave-debris{
+  position:absolute;width:125%;height:30%;bottom:15%;left:-12.5%;
+  object-fit:contain;object-position:center bottom;opacity:0;z-index:4;
+}
+.np-grave-debris{height:44%;bottom:17%;width:115%;left:-7.5%;z-index:3}
+.np-grave-stage[data-grave-phase=shake] .np-grave-stone{animation:np-grave-shake 145ms ease-in-out infinite}
+.np-grave-stage[data-grave-phase=shake] .np-grave-right .np-grave-stone{animation-direction:reverse;animation-duration:172ms}
+.np-grave-stage:is([data-grave-phase=rise],[data-grave-phase=label],[data-grave-phase=done]) .np-grave-skeleton{
+  animation:np-grave-pop 710ms cubic-bezier(.16,.82,.29,1.13) both
+}
+.np-grave-stage:is([data-grave-phase=rise],[data-grave-phase=label],[data-grave-phase=done]) .np-grave-debris{animation:np-grave-debris 680ms ease-out both}
+.np-grave-stage:is([data-grave-phase=rise],[data-grave-phase=label],[data-grave-phase=done]) .np-grave-dust{animation:np-grave-dust 790ms ease-out both}
+.np-grave-stage:is([data-grave-phase=rise],[data-grave-phase=label],[data-grave-phase=done])[data-grave-winner=left] .np-grave-left .np-grave-stone,
+.np-grave-stage:is([data-grave-phase=rise],[data-grave-phase=label],[data-grave-phase=done])[data-grave-winner=right] .np-grave-right .np-grave-stone{
+  animation:np-grave-jolt 520ms ease-out both
+}
+.np-grave-stage:is([data-grave-phase=label],[data-grave-phase=done]) .np-grave-role{animation:np-grave-label 220ms ease-out both}
+@keyframes np-grave-shake{
+  0%,100%{transform:translate(-1.9%,0) rotate(-2deg)}
+  50%{transform:translate(1.9%,-1%) rotate(2deg)}
+}
+@keyframes np-grave-pop{
+  0%{opacity:0;transform:translateY(57%) scale(.38,.24);z-index:1;clip-path:inset(0 0 65% 0)}
+  12%{opacity:1;z-index:3;clip-path:inset(0 0 26% 0)}
+  34%{opacity:1;transform:translateY(-13%) rotate(-7deg) scale(1.04,1.08);z-index:3;clip-path:inset(0)}
+  60%{transform:translateY(1%) rotate(3deg) scale(1,.92)}
+  80%{transform:translateY(-4%) rotate(-2deg)}
+  100%{opacity:1;transform:translateY(-2%);z-index:3;clip-path:inset(0)}
+}
+@keyframes np-grave-debris{
+  0%{opacity:0;transform:translateY(15%) scale(.35)}
+  20%{opacity:1}
+  55%{opacity:.72;transform:translateY(-39%) scale(1.16)}
+  100%{opacity:0;transform:translateY(3%) scale(1.2)}
+}
+@keyframes np-grave-dust{
+  0%{opacity:0;transform:scale(.28,.35)}25%{opacity:.88}75%{opacity:.31}100%{opacity:0;transform:scale(1.16,1.38) translateY(-12%)}
+}
+@keyframes np-grave-jolt{
+  0%{transform:none}25%{transform:translate(3%,-3%) rotate(6deg)}57%{transform:translate(-2%) rotate(-3deg)}100%{transform:none}
+}
+@keyframes np-grave-label{
+  from{opacity:0;transform:translate(-50%,20%)}to{opacity:1;transform:translate(-50%,0)}
+}
+@media (prefers-reduced-motion:reduce){
+  .np-grave-stage *{animation:none!important}
+  .np-grave-stage:is([data-grave-phase=rise],[data-grave-phase=label],[data-grave-phase=done]) .np-grave-skeleton{opacity:1}
+}
