@@ -10,3 +10,7 @@
 @media(prefers-reduced-motion:reduce){.np-result[data-reveal] .np-result-bg,.np-result[data-reveal] .np-result-fx{animation:none!important}}
 
 #np-result-host{position:fixed;inset:0;z-index:2147483000;height:100dvh;width:100%;overflow:hidden}#np-result-host[hidden]{display:none!important}
+
+/* R1: isolate full-screen result from global section layout. */
+#np-result-host{position:fixed!important;inset:0!important;width:auto!important;height:auto!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:#100e16;overflow:hidden!important}
+#np-result-host > section.np-result{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important}
