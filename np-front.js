@@ -55,8 +55,9 @@
    n('np-name-input').value=state.name||initial.name; options('avatar',n('np-avatar-choice'));
    n('np-profile-form').onsubmit=e=>{e.preventDefault();state.name=n('np-name-input').value.trim().slice(0,20)||initial.name;n('avatar').value=n('np-avatar-choice').value;state.avatar=n('avatar').value;save();sync();if(played)render();closePanel();};
   }else if(key==='battle'){
-   put('対戦メニュー','<p class="np-panel-note">このビルドではCPUと対戦できます。</p><label>契約死者<select id="np-battle-deck"></select></label><div class="np-actions">'+(played&&!over?'<button id="np-resume" type="button">続きから</button>':'')+'<button class="np-action" id="np-play" type="button">CPU対戦を始める</button></div>');
+   put('対戦メニュー','<p class="np-panel-note">CPU対戦またはオンライン接続試験を選択してください。</p><label>契約死者<select id="np-battle-deck"></select></label><div class="np-actions">'+(played&&!over?'<button id="np-resume" type="button">続きから</button>':'')+'<button class="np-action" id="np-play" type="button">CPU対戦を始める</button><button id="np-online" type="button">オンライン対戦（接続試験）</button></div>');
    bindChoice('choice',n('np-battle-deck'));
+   n('np-online').onclick=()=>{window.location.href='./online.html';};
    if(played&&!over)n('np-resume').onclick=()=>screen('arena');
    n('np-play').onclick=()=>{
     if(played&&!over&&!window.confirm('現在の対戦を終了して、新規対戦を始めますか？'))return;
