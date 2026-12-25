@@ -105,7 +105,7 @@
           reject(new DOMException('Presentation cancelled','AbortError'));
         };
         signal?.addEventListener('abort',cancel,{once:true});
-        const mark=phase=>{stage.dataset.gravePhase=phase;notify(onCue,phase,result);};
+        const mark=phase=>{stage.dataset.gravePhase=phase;notify(onCue,phase,result);const names={shake:['grave-rumble'],rise:['grave-burst','skeleton-rise'],label:['turn-order']}[phase]||[];for(const name of names)root.NPAudio?.playSE(name);};
         ids.push(root.setTimeout(()=>mark('shake'),timing.shake));
         ids.push(root.setTimeout(()=>{stage.dataset.graveWinner=firstSide;mark('rise');},timing.rise));
         ids.push(root.setTimeout(()=>{
